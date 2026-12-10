@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Andrews Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --orange:#FF5C00; --green:#00FF88; --gray:#9ca3af; --line:rgba(255,255,255,.05);
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:var(--body);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
+
+/* ===== Cursor personalizado ===== */
+.cur{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;display:none}
+#arrow{z-index:9999;filter:drop-shadow(0 0 4px rgba(255,152,0,.6))}
+#arrow svg{display:block;transform:translate(-4px,-2px)}
+#dot{z-index:9998}
+#dot i{display:block;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--green);
+  transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(0,255,136,.9),0 0 20px rgba(0,255,136,.5);
+  transition:width .3s ease-out,height .3s ease-out,background .3s}
+#dot.hover i{width:56px;height:56px;background:transparent}
+body.custom-cursor,body.custom-cursor *{cursor:none!important}
+body.custom-cursor .cur{display:block}
+body.cursor-on .cur{opacity:1}
+
+/* ===== Fundo e barra de progresso ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--orange),var(--green));z-index:100}
+.side{position:fixed;top:50%;width:500px;height:500px;margin-top:-250px;border-radius:50%;
+  background:rgba(255,92,0,.12);filter:blur(120px);pointer-events:none}
+.side.l{left:-160px}.side.r{right:-160px}
+
+/* ===== Navegação ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:.5s}
+header.scrolled,header.open{background:rgba(5,5,5,.9);backdrop-filter:blur(24px);border-color:var(--line)}
+.bar{max-width:1280px;margin:auto;height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 18px var(--head);letter-spacing:-.025em}
+.logo b{color:var(--orange)}
+.menu,.links{display:flex;align-items:center;gap:32px}
+.links{position:relative}
+.links::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--green)}
+.menu a{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--gray);padding:4px 8px;border-radius:4px;transition:.3s}
+.links a:hover{color:var(--green)}
+.menu a.cta{color:var(--green);border:1px solid var(--green)}
+.menu a.cta:hover{background:var(--green);color:#000}
+#burger{display:none;font-size:26px;line-height:1}
+
+/* ===== Hero ===== */
+section{position:relative;padding:128px 24px}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 64px;overflow:hidden}
+.grid-bg{position:absolute;inset:0;opacity:.03;background-size:60px 60px;
+  background-image:linear-gradient(rgba(255,92,0,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,92,0,.3) 1px,transparent 1px)}
+.halo{position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,92,0,.05);filter:blur(120px)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center}
+.avatar-wrap{position:relative;margin-bottom:32px}
+.avatar{width:208px;height:208px;border-radius:50%;overflow:hidden;border:3px solid var(--orange);transition:transform .15s ease-out;
+  display:grid;place-items:center;background:#0a0a0a;font:700 56px var(--head);color:var(--orange)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.ping{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,92,0,.3);animation:ping 3s cubic-bezier(0,0,.2,1) infinite;pointer-events:none}
+@keyframes ping{75%,100%{transform:scale(2);opacity:0}}
+h1{font:700 clamp(48px,8vw,96px)/1.05 var(--head);letter-spacing:-.025em;margin-bottom:16px}
+.role{color:var(--gray);font-size:20px;margin-bottom:48px;max-width:448px}
+.neon{box-shadow:0 0 20px rgba(255,92,0,.35),0 0 40px rgba(255,92,0,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--orange);border-radius:8px;padding:16px 40px;
+  font:700 18px var(--mono);text-transform:uppercase;letter-spacing:.1em;transition:.3s}
+.btn:hover{background:var(--green);color:#000;transform:scale(1.05);box-shadow:0 0 30px rgba(0,255,136,.55),0 0 60px rgba(0,255,136,.25)}
+.btn span{transition:transform .3s}
+.btn:hover span{transform:translateY(4px)}
+.mouse{position:relative;margin-top:40px;width:20px;height:32px;border:2px solid rgba(255,255,255,.2);border-radius:20px;display:flex;justify-content:center;padding-top:6px}
+.mouse i{width:4px;height:8px;border-radius:4px;background:var(--orange);animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(-25%)}50%{transform:none}}
+
+/* ===== Títulos ===== */
+.wrap{max-width:1152px;margin:auto;position:relative}
+h2{font:700 clamp(36px,5vw,48px) var(--head);text-align:center;margin-bottom:16px}
+h2 span::before,h2 span::after{color:var(--orange);font-weight:300;opacity:.7}
+h2 span::before{content:"[ "}h2 span::after{content:" ]"}
+.rule{width:64px;height:2px;background:var(--green);margin:0 auto 64px}
+.sep{border-top:1px solid var(--line);margin-bottom:64px}
+h3{color:var(--gray);font-weight:400;font-size:30px;text-align:center;margin-bottom:32px}
+
+/* ===== Vídeos ===== */
+.long{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:80px;align-items:start}
+.short{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;justify-items:center}
+.short>div{width:100%;max-width:280px}
+.card{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0a0a0a;border:1px solid var(--line);transition:.3s}
+.short .card{aspect-ratio:9/16}
+.card:hover{transform:scale(1.03);box-shadow:0 0 20px rgba(0,255,136,.55),0 0 40px rgba(0,255,136,.25)}
+.card button,.card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .title{position:absolute;top:0;left:0;right:0;padding:14px 18px 32px;text-align:left;font-weight:600;background:linear-gradient(rgba(0,0,0,.8),transparent)}
+.card .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#f03;display:grid;place-items:center}
+.card .play::after{content:"";border-left:18px solid #fff;border-block:11px solid transparent;margin-left:4px}
+.card .empty{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12%;color:var(--gray);font:13px var(--mono)}
+.yt{display:inline-block;margin-top:12px;color:var(--green);font:12px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.yt:hover{color:#fff}
+
+/* ===== About ===== */
+.lead{text-align:center;color:var(--gray);font-size:20px;line-height:1.625;max-width:672px;margin:0 auto 80px}
+#aboutme h3{color:#fff;font:700 30px var(--head);margin-bottom:48px}
+.channels{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.channel{width:224px;padding:24px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:center;transition:.5s}
+.channel:hover{border-color:rgba(0,255,136,.4);background:rgba(255,255,255,.04)}
+.channel .pic{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,92,0,.5);transition:.5s;
+  display:grid;place-items:center;font:700 32px var(--head);color:var(--orange)}
+.channel:hover .pic{border-color:var(--green);transform:scale(1.05)}
+.channel img{width:100%;height:100%;object-fit:cover}
+.channel p{font-weight:600;transition:.3s}
+.channel:hover p{color:var(--green)}
+.channel small{color:var(--green);font:14px var(--mono)}
+
+/* ===== Contato e rodapé ===== */
+#contact{text-align:center}
+#contact .rule{margin-bottom:48px}
+.say{font-size:24px;color:#d1d5db;max-width:512px;margin:0 auto 56px}
+.say em{font-style:normal;color:var(--green)}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.contacts .btn{font-size:16px;font-weight:600;padding:14px 32px}
+footer{position:relative;background:#0d0d0d;border-top:1px solid var(--line);padding:48px 24px;text-align:center}
+footer .menu{justify-content:center;flex-wrap:wrap;gap:24px;margin-bottom:32px}
+footer .links{gap:24px}
+footer .links::after{bottom:-8px}
+footer p{color:#4b5563;font-size:14px}
+
+/* ===== Animação de entrada ===== */
+.js .reveal{opacity:0;translate:0 30px;transition:opacity .7s ease,translate .7s ease}
+.js .reveal.in{opacity:1;translate:none}
+
+@media(max-width:767px){
+  section{padding:96px 24px}
+  .long{grid-template-columns:1fr}
+  .short{grid-template-columns:1fr}
+  .avatar{width:160px;height:160px}
+  #burger{display:block}
+  header .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:16px;padding:16px 24px;background:rgba(10,10,10,.97)}
+  header.open .menu{display:flex}
+  header .links{flex-direction:column;gap:16px}
+  header .links::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ping,.mouse i{animation:none}
+  .js .reveal{opacity:1;translate:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="dot" aria-hidden="true"><i></i></div>
+<div class="cur" id="arrow" aria-hidden="true">
+  <svg width="24" height="24" viewBox="0 0 24 24">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEB3B"/><stop offset="1" stop-color="#FF9800"/></linearGradient></defs>
+    <path d="M4 2V20L9 15.5L12 21.5L15 20.5L12 14.5H18Z" fill="url(#g)" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>
+</div>
+<div class="progress" id="progress"></div>
+<div class="side l"></div><div class="side r"></div>
+
+<header id="header">
+  <div class="bar">
+    <a href="#home" class="logo"><span data-t="brand"></span><b>.</b></a>
+    <nav class="menu">
+      <div class="links"><a href="#home">Home</a><a href="#videos">Videos</a><a href="#aboutme">About Me</a></div>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+    <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="grid-bg"></div><div class="halo"></div>
+  <div class="hero reveal">
+    <div class="avatar-wrap">
+      <div class="avatar neon" id="avatar"></div>
+      <div class="ping"></div>
+    </div>
+    <h1 data-t="name"></h1>
+    <p class="role" data-t="role"></p>
+    <a href="#videos" class="btn neon"><span>⌄</span>See portfolio</a>
+  </div>
+  <div class="mouse" aria-hidden="true"><i></i></div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2 class="reveal"><span>Videos</span></h2><div class="rule"></div><div class="sep"></div>
+    <h3>Long-Form Videos</h3><div class="long" id="long"></div>
+    <div class="sep"></div>
+    <h3>Short-Form Videos</h3><div class="short" id="short"></div>
+  </div>
+</section>
+
+<section id="aboutme">
+  <div class="wrap">
+    <h2 class="reveal"><span>About Me</span></h2><div class="rule"></div>
+    <p class="lead reveal" data-t="about"></p>
+    <div class="sep"></div>
+    <h3 class="reveal">Channels I've Worked With</h3>
+    <div class="channels" id="channels"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="reveal"><span>Contact</span></h2><div class="rule"></div>
+  <p class="say reveal">Send me a message and <em>let's work together!</em></p>
+  <div class="contacts reveal" id="contacts"></div>
+</section>
+</main>
+
+<footer>
+  <nav class="menu">
+    <div class="links"><a href="#home">Home</a><a href="#videos">Videos</a><a href="#aboutme">About Me</a></div>
+    <a href="#contact" class="cta">Contact</a>
+  </nav>
+  <p>© <span data-t="name"></span>. All rights reserved.</p>
+</footer>
+
+<script>
+/* ============================================================
+   EDITE SOMENTE ESTE BLOCO
+   - Vídeos: cole o link do YouTube (normal ou Shorts) em "url"
+   - Fotos: coloque o arquivo na mesma pasta e escreva o nome
+   ============================================================ */
+const CONFIG = {
+  brand: "Andrews",
+  name: "Andrews Gabriel",
+  role: "Video Editor for YouTube Creators",
+  photo: "foto.jpg",
+  about: "I edit videos for YouTube channels. (Write a short intro here: tools you use, style and niche.)",
+
+  longVideos: [
+    { title: "Long Form Edit 1", url: "" },
+    { title: "Long Form Edit 2", url: "" },
+    { title: "Long Form Edit 3", url: "" },
+    { title: "Long Form Edit 4", url: "" }
+  ],
+  shortVideos: [
+    { title: "Short Form Edit 1", url: "" },
+    { title: "Short Form Edit 2", url: "" },
+    { title: "Short Form Edit 3", url: "" }
+  ],
+  channels: [
+    { name: "Channel Name", subs: "0 Subs", photo: "canal.jpg", url: "" }
+  ],
+  contacts: [
+    { label: "Email",   url: "mailto:seuemail@exemplo.com" },
+    { label: "Twitter", url: "" },
+    { label: "Discord", url: "" }
+  ]
+};
+/* ===================== FIM DA EDIÇÃO ===================== */
+
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+};
+const initials = t => t.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+
+/* Textos */
+document.querySelectorAll("[data-t]").forEach(n => n.textContent = CONFIG[n.dataset.t]);
+
+/* Foto: se o arquivo não existir, mostra as iniciais */
+function picture(box, src, name) {
+  box.textContent = initials(name);
+  if (!src) return;
+  const img = new Image();
+  img.alt = name;
+  img.onload = () => box.replaceChildren(img);
+  img.src = src;
+}
+picture($("#avatar"), CONFIG.photo, CONFIG.name);
+
+/* Vídeos */
+const videoId = url => (url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+
+function videoCard({ title, url }) {
+  const id = videoId(url);
+  const btn = el("button", { type: "button" });
+  btn.setAttribute("aria-label", "Play " + title);
+  if (id) btn.append(el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", loading: "lazy" }));
+  else btn.append(el("span", { className: "empty", textContent: "Your video here" }));
+  btn.append(el("span", { className: "title", textContent: title }), el("span", { className: "play" }));
+
+  const card = el("div", { className: "card neon" }, btn);
+  btn.onclick = () => {
+    if (!id) return;
+    // O YouTube não toca incorporado em arquivo aberto direto do PC (file://)
+    if (location.protocol === "file:") { window.open(url, "_blank", "noopener"); return; }
+    card.replaceChildren(el("iframe", {
+      src: `https://www.youtube.com/embed/${id}?autoplay=1`,
+      title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+      referrerPolicy: "strict-origin-when-cross-origin"
+    }));
+  };
+  const wrap = el("div", { className: "reveal" }, card);
+  if (id) wrap.append(el("a", { className: "yt", href: url, target: "_blank", rel: "noopener", textContent: "↗ Open this video directly on YouTube" }));
+  return wrap;
+}
+$("#long").append(...CONFIG.longVideos.map(videoCard));
+$("#short").append(...CONFIG.shortVideos.map(videoCard));
+
+/* Canais e contatos */
+const external = (node, url) => {
+  if (!url) return node;
+  node.href = url;
+  if (url.startsWith("http")) { node.target = "_blank"; node.rel = "noopener"; }
+  return node;
+};
+CONFIG.channels.forEach(c => {
+  const pic = el("div", { className: "pic neon" });
+  picture(pic, c.photo, c.name);
+  $("#channels").append(external(el("a", { className: "channel reveal" },
+    pic, el("p", { textContent: c.name }), el("small", { textContent: c.subs })), c.url));
+});
+CONFIG.contacts.forEach(c =>
+  $("#contacts").append(external(el("a", { className: "btn neon", textContent: c.label }), c.url)));
+
+/* Barra de progresso + fundo da navegação */
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  $("#header").classList.toggle("scrolled", scrollY > 40);
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+/* Menu do celular */
+const setMenu = open => {
+  $("#header").classList.toggle("open", open);
+  $("#burger").setAttribute("aria-expanded", open);
+};
+$("#burger").onclick = () => setMenu(!$("#header").classList.contains("open"));
+document.querySelectorAll("header a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+/* Elementos aparecem ao rolar */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+}
+
+/* Cursor: seta segue na hora, ponto verde segue com atraso e vira anel em links */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (matchMedia("(pointer: fine)").matches) {
+  const arrow = $("#arrow"), dot = $("#dot");
+  let x = 0, y = 0, dx = 0, dy = 0, seen = false;
+  document.body.classList.add("custom-cursor");
+
+  addEventListener("mousemove", e => {
+    x = e.clientX; y = e.clientY;
+    if (!seen) { dx = x; dy = y; seen = true; }
+    arrow.style.transform = `translate(${x}px,${y}px)`;
+    // Dentro do player do YouTube o site não enxerga o mouse: esconde o cursor falso
+    document.body.classList.toggle("cursor-on", e.target.tagName !== "IFRAME");
+    dot.classList.toggle("hover", !!e.target.closest("a, #burger"));
+  });
+  document.addEventListener("mouseleave", () => document.body.classList.remove("cursor-on"));
+  document.addEventListener("mouseover", e => {
+    if (e.target.tagName === "IFRAME") document.body.classList.remove("cursor-on");
+  });
+
+  (function follow() {
+    const k = reduced ? 1 : 0.18;   // menor = mais atraso
+    dx += (x - dx) * k; dy += (y - dy) * k;
+    dot.style.transform = `translate(${dx}px,${dy}px)`;
+    requestAnimationFrame(follow);
+  })();
+
+  /* Foto inclina em 3D acompanhando o mouse */
+  const avatar = $("#avatar");
+  if (!reduced) {
+    avatar.addEventListener("mousemove", e => {
+      const r = avatar.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      avatar.style.transform = `perspective(600px) rotateX(${-py * 25}deg) rotateY(${px * 25}deg)`;
+    });
+    avatar.addEventListener("mouseleave", () => avatar.style.transform = "");
+  }
+}
+</script>
+</body>
+</html>
